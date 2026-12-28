@@ -117,6 +117,6 @@ FinAtlas 上游仓库 README 展示数据采用 [CC BY-NC-SA 4.0](https://creati
 
 本项目只展示文本信息抽取与数据构造。要研究评级下调或违约，需要另外取得有授权的未来评级/违约事件、财务与市场变量，并按严格可得时间建立标签和切分；这里没有训练、测试或预测结果。
 
-## 验收和未完成事项
+## 复现与验收
 
-逐项核对记录见[验收结果](docs/验收结果.md)。目标仓库为 [`aurora7671/Finatlas-credit`](https://github.com/aurora7671/Finatlas-credit)。项目已在本地独立 Git 仓库 `main` 分支提交；当前浏览器未登录，Git Credential Manager 访问凭据存储时返回拒绝访问，不能读取远端内容或推送。当前运行环境同时没有挂载 `R:` 盘。远端提交与发布验收需在可用 GitHub 登录后继续。
+逐项核对结果见[验收记录](docs/验收结果.md)。项目目标仓库为 [`aurora7671/Finatlas-credit`](https://github.com/aurora7671/Finatlas-credit)。
