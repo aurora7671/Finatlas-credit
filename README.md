@@ -1,8 +1,13 @@
-# 用 FinAtlas 构建机构信用风险分析训练数据
+# 金融新闻能否提前提示企业信用恶化？
 
 ![AI 生成的研究情境插画：分析员核验新闻线索，背景为制造业厂区和货运港口](assets/credit-research-hero.png)
 
 *这是一张 GPT 生成的概念插画，用于表现制造业再融资与港口融资两类分析背景；不是案例现场照片、原始报道截图，也不代表任何真实公司的具体场景。*
+
+**真实研究场景：**机构信用分析员每天需要判断，哪些发行人的新闻值得升级人工审查。再融资困难、流动性紧张和重组消息可能出现在评级下调或债务事件之前，但也可能只是市场人士的预测。
+
+**本项目要问的问题：**以新闻原始发布时间为观察时点，新闻中可追溯的风险信号，能否在结构化信用指标之外，帮助识别未来 12 个月内的评级下调或信用事件？这是研究问题，不是本项目已经得到的预测结果。
+
 
 机构信贷与信用研究需要从财务指标之外的新闻、债务安排和经营披露中识别风险来源、传导机制及受影响对象。FinAtlas 的多维标注可用于构造这些信息抽取任务。本项目以本地 FinAtlas 基准数据中的真实案例说明这种做法；它不是已训练的信用评级器，也没有验证违约或评级预测效果。
 
@@ -10,7 +15,7 @@
 
 [研究问题](#机构需要从新闻中识别什么) · [真实案例](#两篇报道展示不同的融资风险) · [训练样本](#一篇报道如何对应多个任务) · [数据与方法](#如何复现本次先导筛选)
 
-## 机构需要从新闻中识别什么？
+## 怎样把预警问题拆成可复核的新闻信号？
 
 这不是凭空设定的题目。Tam Tran-The 在 2020 年公开的研究论文以 MassMutual 的评级下调监测为背景，研究怎样把公司新闻作为量化信用指标之外的风险信号。论文报告其新闻模型 AUC 超过 80%，并称加入定量基准后 AUC 和召回率各有超过 5% 的提升。本项目引用它作为真实机构研究场景的依据；这些指标是论文报告值，**不是本项目复现结果**。[论文：Modeling Institutional Credit Risk with Financial News](https://arxiv.org/abs/2004.08204)
 
@@ -22,6 +27,17 @@
 | 哪些是事实，哪些是预测或传闻？ | `Wording_Rhetoric_Type` | 识别表述方式；这是文档级标注，不能直接当句级标签 |
 
 FinAtlas 原始字段和数据说明见[上游仓库](https://github.com/PeterQLz/FinAtlas)。`Risk_Level` 是数据集风险标注，不是违约概率；风险敞口、融资压力、贷款分销预期和实际违约事件必须分开。
+
+## 参考信用预测数据集怎样定义问题？
+
+公开信用数据集的共同做法，是先说清楚一行代表什么、预测结果是什么、哪些信息在预测时点已经可用。它们的消费信贷人群与本项目的企业新闻不同，适合作为数据设计参照，不能直接拼接成同一个训练集。
+
+| 公开参照 | 样本单位与结果 | 对本研究的启发 | 与本项目的差别 |
+| --- | --- | --- | --- |
+| [Home Credit Default Risk](https://www.kaggle.com/competitions/home-credit-default-risk/data) | 主表一行对应一笔贷款；训练表含 `TARGET`，测试表不含目标；历史征信、还款等放在相关表中 | 先固定贷款申请时点，再将申请前历史与目标分开，避免把未来信息放进特征 | 消费贷款申请人风险，不是企业评级下调或新闻风险 |
+| [UCI Default of Credit Card Clients](https://archive.ics.uci.edu/dataset/350/defaultofcreditcardclients) | 30,000 位客户、23 个特征，研究目标是信用卡违约付款 | 结果标签有明确定义，且把历史还款、账单和额度作为特征 | 消费者样本，不适用于企业债券与新闻分析 |
+
+本项目应沿用它们对“单位、时点、标签、特征”的明确要求，而不是借用它们的数据标签。建议的企业新闻样本单位、观察窗口、基线和评估方式见[研究设计](docs/research_design.md)。
 
 ## 从报道到可追溯样本
 
@@ -37,7 +53,9 @@ FinAtlas 原始字段和数据说明见[上游仓库](https://github.com/PeterQL
 
 本地记录的 `Risk_Triplets[0]` 将信用风险、再融资担忧和受影响的再融资能力连接起来。原始 `Causal_Paths[0]` 把“担心无法再融资”写成“无法再融资”，`Causal_Paths[1]` 又把聘请顾问说成被迫结果。这些是过度确定的原标注问题，已记入审计；它们不作为正确答案或金标。
 
-**日期冲突：**公开转载页标示 2018-01-26，本地 `Timestamp` 是 2018-05-22。来源文本哈希可追到两份基准文件中的同一文本，但日期冲突仍然存在。本案例不应用本地日期进行时点训练或预测。
+**这是一条真实但只能事后审计的时间线：**2018-01-26 的 Reuters 报道记录了再融资担忧；Reuters 于 2018-03-26 报道 Remington 已于前一日申请 Chapter 11；本地 FinAtlas `Timestamp` 却是 2018-05-22。换句话说，若把本地时间当成新闻发布时间，目标事件已经发生，模型会看到“未来”信息。此案例适合演示时间泄漏和证据复核，不能按本地时间作为预测样本。[后续 Chapter 11 报道](https://www.investing.com/news/stock-market-news/gunmaker-remington-files-for-bankruptcy-1359253)
+
+**来源日期冲突：**早期公开转载页标示 2018-01-26，本地 `Timestamp` 是 2018-05-22。来源文本哈希能将具体文本匹配至公开基准的一条记录，但不能自动修复本地时间字段。
 
 <details>
 <summary><strong>查看 Remington 的记录位置和标注依据</strong></summary>
@@ -55,7 +73,7 @@ FinAtlas 原始字段和数据说明见[上游仓库](https://github.com/PeterQL
 
 本地 `Risk_Triplets[0]` 把市场动荡与 DP World 融资列为流动性风险。该标签指向融资安排和参与银行的市场环境，不能改写成 DP World 已违约、融资已经失败或评级已经下调。
 
-事后来源也支持“贷款安排真实存在”这一点：DP World 的 2021 年报记载，其母公司于 2020-02-17 签订 90 亿美元银团贷款，2020 年提取 79 亿美元。[DP World 2021 年报](https://www.dpworld.com/egypt/-/media/project/dpwg/dpwg-tenant/corporate/global/media-files/annual-report-2021/dpw-annual-report-2021_financial-statements.pdf?rev=f95715a2ad3747bbb164274e11ccd06a#page=28) 年报佐证贷款安排与后续提取，不会把报道中的“一般银团需求可能走弱”变成已证实的违约或评级下调。
+时间线把“已发生的贷款安排”和“市场人士对后续分销的预期”分开：DP World 2021 年报回溯记载，母公司于 2020-02-17 签订 90 亿美元银团贷款，2020 年提取 79 亿美元；2020-03-24 的报道则预期一般银团阶段需求可能变弱。年报能佐证贷款及提取情况，不能证明当时的分销预测等同违约风险。[DP World 2021 年报](https://www.dpworld.com/egypt/-/media/project/dpwg/dpwg-tenant/corporate/global/media-files/annual-report-2021/dpw-annual-report-2021_financial-statements.pdf?rev=f95715a2ad3747bbb164274e11ccd06a#page=28) 年报佐证贷款安排与后续提取，不会把报道中的“一般银团需求可能走弱”变成已证实的违约或评级下调。
 
 <details>
 <summary><strong>查看 DP World 的记录位置和标注依据</strong></summary>
@@ -117,7 +135,7 @@ python scripts/build_project.py --input "<本地路径>/FinAtlas_Bench_Final.par
 - [样本到原文与标注的溯源表（CSV）](data/provenance.csv)
 - [案例工作簿（Excel）](data/FinAtlas-Credit-casebook.xlsx)
 - [工作簿使用说明（Word）](docs/FinAtlas-Credit-使用说明.docx) · [Markdown 版](docs/使用说明.md)
-- [数据字段字典](docs/data_dictionary.md) · [筛选方法](docs/methodology.md)
+- [数据字段字典](docs/data_dictionary.md) · [筛选方法](docs/methodology.md) · [研究设计](docs/research_design.md) · [案例时间线](data/case_timeline.csv)
 
 工作簿包含「使用指南」「案例索引」「原始标注」「训练样本」「筛选日志」「统计口径」「字段字典」七张表。它保留文本哈希和来源索引，不复制新闻全文。
 
