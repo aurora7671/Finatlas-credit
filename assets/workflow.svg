@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="330" viewBox="0 0 1160 330" role="img" aria-labelledby="title desc">
+  <title id="title">FinAtlas-Credit evidence-to-research workflow</title>
+  <desc id="desc">News and disclosures are linked to source evidence, mapped into risk, causal, entity and wording tasks, reviewed into a risk profile, and may support a future downgrade study. The final study is future work.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 z" fill="#61758a"/>
+    </marker>
+    <style>
+      .box { fill:#f4f7fa; stroke:#6f879c; stroke-width:2; rx:14; }
+      .future { fill:#fbfbfb; stroke:#60758a; stroke-width:2; stroke-dasharray:8 6; rx:14; }
+      .label { font-family:Arial,"Noto Sans CJK SC",sans-serif; font-size:19px; font-weight:700; fill:#17324d; text-anchor:middle; }
+      .small { font-family:Arial,"Noto Sans CJK SC",sans-serif; font-size:15px; fill:#42566b; text-anchor:middle; }
+      .arrow { stroke:#61758a; stroke-width:2.5; fill:none; marker-end:url(#arrow); }
+      .note { font-family:Arial,"Noto Sans CJK SC",sans-serif; font-size:15px; fill:#4c6074; text-anchor:middle; }
+    </style>
+  </defs>
+  <rect width="1160" height="330" fill="#ffffff"/>
+  <text x="580" y="34" class="note">Evidence-linked information extraction for institutional credit review</text>
+  <rect class="box" x="24" y="87" width="184" height="112"/>
+  <text x="116" y="129" class="label">News &amp;</text>
+  <text x="116" y="155" class="label">disclosures</text>
+  <text x="116" y="181" class="small">source + date</text>
+
+  <path class="arrow" d="M210 143 H244"/>
+  <rect class="box" x="252" y="87" width="190" height="112"/>
+  <text x="347" y="129" class="label">Evidence-linked</text>
+  <text x="347" y="155" class="label">extraction</text>
+  <text x="347" y="181" class="small">source fields + review</text>
+
+  <path class="arrow" d="M444 143 H478"/>
+  <rect class="box" x="486" y="87" width="194" height="112"/>
+  <text x="583" y="124" class="label">Risk • cause</text>
+  <text x="583" y="151" class="label">entities • wording</text>
+  <text x="583" y="179" class="small">separate facts from outlook</text>
+
+  <path class="arrow" d="M682 143 H716"/>
+  <rect class="box" x="724" y="87" width="190" height="112"/>
+  <text x="819" y="129" class="label">Reviewed</text>
+  <text x="819" y="155" class="label">risk profile</text>
+  <text x="819" y="181" class="small">not a default probability</text>
+
+  <path class="arrow" d="M916 143 H950"/>
+  <rect class="future" x="958" y="87" width="178" height="112"/>
+  <text x="1047" y="125" class="label">Future rating</text>
+  <text x="1047" y="151" class="label">study</text>
+  <text x="1047" y="179" class="small">future work</text>
+  <text x="580" y="268" class="note">Only the extraction examples and evidence review are demonstrated here; rating prediction is not performed.</text>
+</svg>

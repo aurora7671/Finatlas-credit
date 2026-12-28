@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+# Keep the source benchmark outside this repository.
+FinAtlas_Bench_Final.parquet
