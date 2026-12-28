@@ -1,6 +1,8 @@
 # 用 FinAtlas 构建机构信用风险分析训练数据
 
-![流程图：金融新闻与披露经溯源抽取和复核后形成风险画像；评级下调研究属于未来工作。](assets/workflow.svg)
+![AI 生成的研究情境插画：分析员核验新闻线索，背景为制造业厂区和货运港口](assets/credit-research-hero.png)
+
+*这是一张 GPT 生成的概念插画，用于表现制造业再融资与港口融资两类分析背景；不是案例现场照片、原始报道截图，也不代表任何真实公司的具体场景。*
 
 机构信贷与信用研究需要从财务指标之外的新闻、债务安排和经营披露中识别风险来源、传导机制及受影响对象。FinAtlas 的多维标注可用于构造这些信息抽取任务。本项目以本地 FinAtlas 基准数据中的真实案例说明这种做法；它不是已训练的信用评级器，也没有验证违约或评级预测效果。
 
@@ -10,7 +12,7 @@
 
 ## 机构需要从新闻中识别什么？
 
-Tran-The（2020）讨论了金融机构如何将公司新闻与量化信用信息用于未来评级下调风险研究。本项目借用其机构监测场景作为研究动机，只构造文本信息抽取示例，不复现论文模型或结果。[论文](https://arxiv.org/abs/2004.08204)
+这不是凭空设定的题目。Tam Tran-The 在 2020 年公开的研究论文以 MassMutual 的评级下调监测为背景，研究怎样把公司新闻作为量化信用指标之外的风险信号。论文报告其新闻模型 AUC 超过 80%，并称加入定量基准后 AUC 和召回率各有超过 5% 的提升。本项目引用它作为真实机构研究场景的依据；这些指标是论文报告值，**不是本项目复现结果**。[论文：Modeling Institutional Credit Risk with Financial News](https://arxiv.org/abs/2004.08204)
 
 | 机构问题 | FinAtlas 字段 | 可构造的抽取任务 |
 | --- | --- | --- |
@@ -20,6 +22,12 @@ Tran-The（2020）讨论了金融机构如何将公司新闻与量化信用信�
 | 哪些是事实，哪些是预测或传闻？ | `Wording_Rhetoric_Type` | 识别表述方式；这是文档级标注，不能直接当句级标签 |
 
 FinAtlas 原始字段和数据说明见[上游仓库](https://github.com/PeterQLz/FinAtlas)。`Risk_Level` 是数据集风险标注，不是违约概率；风险敞口、融资压力、贷款分销预期和实际违约事件必须分开。
+
+## 从报道到可追溯样本
+
+![方法流程图：从授权文本输入、关键词候选筛选，到案例核对和多任务样本](assets/workflow.svg)
+
+*上图说明本次先导数据的处理路径。插画帮助读者进入研究情境；流程图说明数据怎样形成。两者都不替代案例来源与标签审计。*
 
 ## 两篇报道展示不同的融资风险
 
@@ -46,6 +54,8 @@ FinAtlas 原始字段和数据说明见[上游仓库](https://github.com/PeterQL
 2020-03-24 的报道写到，DP World 的 90 亿美元贷款已由两家银行全额包销，高级银团阶段已完成；受访银行人士预计，疫情引发的市场动荡可能削弱一般银团阶段的需求。[公开转载报道](https://www.maritimeprofessional.com/amp/news/reduced-appetite-expected-world-loan-356894)
 
 本地 `Risk_Triplets[0]` 把市场动荡与 DP World 融资列为流动性风险。该标签指向融资安排和参与银行的市场环境，不能改写成 DP World 已违约、融资已经失败或评级已经下调。
+
+事后来源也支持“贷款安排真实存在”这一点：DP World 的 2021 年报记载，其母公司于 2020-02-17 签订 90 亿美元银团贷款，2020 年提取 79 亿美元。[DP World 2021 年报](https://www.dpworld.com/egypt/-/media/project/dpwg/dpwg-tenant/corporate/global/media-files/annual-report-2021/dpw-annual-report-2021_financial-statements.pdf?rev=f95715a2ad3747bbb164274e11ccd06a#page=28) 年报佐证贷款安排与后续提取，不会把报道中的“一般银团需求可能走弱”变成已证实的违约或评级下调。
 
 <details>
 <summary><strong>查看 DP World 的记录位置和标注依据</strong></summary>
