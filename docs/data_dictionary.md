@@ -7,6 +7,7 @@
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `sample_id` | string | 项目任务样本编号。 |
+| `case_id` | string | 关联的案例 ID，便于一文多任务按案例分组。 |
 | `source_document_id` | string | 原文 UTF-8 SHA-256。 |
 | `source_file` | string | 生成样本时使用的本地数据文件名。 |
 | `source_file_sha256` | string | 输入 Parquet 文件 SHA-256。 |
@@ -15,14 +16,15 @@
 | `external_publication_date` | string | 公开转载页显示的日期。 |
 | `date_status` | string | 本地时间与外部日期核对状态。 |
 | `source_public_url` | string | 可访问的公开报道链接。 |
+| `source_location` | string | 输入引用和答案依据在原文本/FinAtlas 标注中的位置说明。 |
 | `task_type` | string | 项目定义的任务类别。 |
 | `instruction` | string | 给模型或人工标注者的任务指令。 |
 | `input_text_or_reference` | object | 输入全文未随项目分发时，保存授权语料定位方式。 |
 | `output` | object | 对应原始标签或项目人工解释。 |
 | `annotation_reference` | string | 原始字段/数组索引或公开来源定位。 |
-| `provenance` | string | 答案来自原始标注还是项目人工解释。 |
+| `provenance` | string | 答案来自 FinAtlas 原始标注还是项目依据报道整理；项目答案需看复核状态。 |
 | `review_status` | string | 来源核对、标签检查及独立复核状态。 |
-| `is_gold_label` | boolean | 是否经过独立复核；当前均为 `false`。 |
+| `is_gold_label` | boolean | 是否被确认为独立复核金标；当前均为 `false`。 |
 
 ## 本地 FinAtlas 字段映射
 

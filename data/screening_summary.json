@@ -34,10 +34,14 @@
   "keyword_candidate_count": 635,
   "selected_case_count": 2,
   "selected_document_count_after_text_hash_dedup": 2,
-  "training_sample_count": 4,
-  "excluded_source_unverified_case_count": 1,
+  "candidate_records_project_checked": 3,
+  "source_verified_count": 2,
+  "included_relevant_text_count": 2,
+  "training_sample_count": 7,
+  "excluded_candidate_count": 1,
+  "candidate_records_independently_reviewed": 0,
   "candidate_records_not_manually_reviewed": 632,
-  "manual_review_scope": "只对两个展示案例进行公开来源、日期、文本哈希和对应标注的先导核对；未对全部关键词候选逐条人工审核。",
+  "manual_review_scope": "对两个纳入案例核对公开来源、日期、文本哈希和对应标注；另对一条贷款组合候选做初步来源匹配但因主体/日期/版本未对齐而排除。其余候选未逐条人工审核。",
   "keyword_hit_counts_by_term": {
     "arrear": 1,
     "bankrupt": 33,
@@ -72,7 +76,7 @@
   },
   "excluded_candidate": {
     "text_sha256": "246105e979a662b04085935692768df53bf5a2c1f45978702305b40301aa6532",
-    "reason": "源文本相似于 Veritex Bancshares 披露，但本地 Timestamp 与披露来源日期未对齐，且记录主体和来源版本尚未完成核验；不作为公开案例。"
+    "reason": "这段关于新贷款组合、seasoning 与逾期/违约的措辞可在 Veritex 2018 年报的 SEC 文件中找到，但本地 Timestamp=2021-09-15，实体标注没有公司主体，无法证明本地记录与该年报的具体来源版本对应；不作为公开案例。"
   },
   "dataset_version_note": {
     "public_repository_file": "FinAtlas_Bench.parquet",
@@ -108,9 +112,12 @@
     "DP_WORLD": 864
   },
   "sample_counts_by_task": {
+    "bank_exposure_mechanism": 1,
     "evidence_status_and_annotation_audit": 1,
     "fact_vs_projection": 1,
-    "risk_exposure_extraction": 2
+    "risk_exposure_extraction": 2,
+    "risk_mechanism": 1,
+    "source_attribution": 1
   },
   "source_file_note": "本地文件完整哈希写入此处；不复制原文或原始 Parquet。"
 }

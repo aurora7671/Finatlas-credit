@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1190" role="img" aria-labelledby="title desc">
+  <title id="title">Remington 再融资担忧：证据与债权人核查问题</title>
+  <desc id="desc">图中将报道中的经营和债务事实、Moody's 分析师的再融资担忧、项目提出的债权人核查问题分层展示，并说明担忧不等于已经违约。</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#53758A"/></marker></defs>
+  <rect width="760" height="1190" rx="24" fill="#F5F8FA"/>
+  <text x="48" y="58" fill="#16384A" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" letter-spacing="1.2">案例一 · REMINGTON</text>
+  <text x="48" y="101" fill="#102A43" font-family="Arial, Microsoft YaHei, sans-serif" font-size="30" font-weight="700">为什么债权人关注再融资？</text>
+  <text x="48" y="132" fill="#526777" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17">Reuters 报道 · 2018 年 1 月 26 日</text>
+
+  <rect x="42" y="172" width="676" height="255" rx="18" fill="#FFFFFF" stroke="#B8CCD7" stroke-width="2"/>
+  <rect x="42" y="172" width="12" height="255" rx="6" fill="#287D8E"/>
+  <text x="76" y="213" fill="#1E6676" font-family="Arial, Microsoft YaHei, sans-serif" font-size="16" font-weight="700">报道所述事实</text>
+  <text x="76" y="258" fill="#16384A" font-family="Arial, Microsoft YaHei, sans-serif" font-size="21" font-weight="700">经营承压</text>
+  <text x="76" y="289" fill="#2F4655" font-family="Arial, Microsoft YaHei, sans-serif" font-size="18">2017 年前九个月销售额下降 27%</text>
+  <text x="76" y="316" fill="#2F4655" font-family="Arial, Microsoft YaHei, sans-serif" font-size="18">同期录得 2,800 万美元经营亏损</text>
+  <line x1="76" y1="338" x2="684" y2="338" stroke="#E2EAF0" stroke-width="2"/>
+  <text x="76" y="373" fill="#16384A" font-family="Arial, Microsoft YaHei, sans-serif" font-size="21" font-weight="700">债务到期</text>
+  <text x="76" y="402" fill="#2F4655" font-family="Arial, Microsoft YaHei, sans-serif" font-size="18">5.5 亿美元贷款 2019 年 4 月到期</text>
+
+  <path d="M380 428 L380 478" stroke="#53758A" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="402" y="458" fill="#647B89" font-family="Arial, Microsoft YaHei, sans-serif" font-size="15">作为判断背景</text>
+
+  <rect x="42" y="495" width="676" height="218" rx="18" fill="#FFF4DE" stroke="#D99824" stroke-width="2"/>
+  <rect x="42" y="495" width="12" height="218" rx="6" fill="#D99824"/>
+  <text x="76" y="538" fill="#946411" font-family="Arial, Microsoft YaHei, sans-serif" font-size="16" font-weight="700">分析师观点 · 不是已发生事件</text>
+  <text x="76" y="583" fill="#4B3710" font-family="Arial, Microsoft YaHei, sans-serif" font-size="20" font-weight="700">Moody's 分析师 Kevin Cassidy 担心</text>
+  <text x="76" y="615" fill="#4B3710" font-family="Arial, Microsoft YaHei, sans-serif" font-size="18">经营偏弱和高杠杆会使再融资变得困难。</text>
+  <text x="76" y="650" fill="#4B3710" font-family="Arial, Microsoft YaHei, sans-serif" font-size="18">公司正在评估方案，报道没有确认最终选择。</text>
+  <text x="76" y="682" fill="#7A5B1E" font-family="Arial, Microsoft YaHei, sans-serif" font-size="16">报道没有说再融资已经失败或发生违约。</text>
+
+  <path d="M380 715 L380 766" stroke="#53758A" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="42" y="782" width="676" height="230" rx="18" fill="#EAF2F5" stroke="#7F9CAC" stroke-width="2"/>
+  <text x="76" y="825" fill="#325D70" font-family="Arial, Microsoft YaHei, sans-serif" font-size="16" font-weight="700">债权人接下来要核查 · 项目分析问题</text>
+  <text x="76" y="870" fill="#16384A" font-family="Arial, Microsoft YaHei, sans-serif" font-size="20" font-weight="700">到期本金可能由什么来源覆盖？</text>
+  <text x="76" y="904" fill="#2F4655" font-family="Arial, Microsoft YaHei, sans-serif" font-size="18">经营现金 · 资产处置 · 再融资 · 重组安排</text>
+  <text x="76" y="951" fill="#2F4655" font-family="Arial, Microsoft YaHei, sans-serif" font-size="18">各路径的证据和可用时间分别是什么？</text>
+  <text x="76" y="982" fill="#526777" font-family="Arial, Microsoft YaHei, sans-serif" font-size="16">这些是进一步核查的问题，不是报道确认的结果。</text>
+
+  <rect x="42" y="1040" width="676" height="104" rx="14" fill="#16384A"/>
+  <text x="66" y="1080" fill="#FFFFFF" font-family="Arial, Microsoft YaHei, sans-serif" font-size="17" font-weight="700">FinAtlas：Risk_Triplets[0] 记录再融资担忧</text>
+  <text x="66" y="1112" fill="#D9E8EF" font-family="Arial, Microsoft YaHei, sans-serif" font-size="16">Causal_Paths[0:2] 语气过强；担忧 ≠ 违约</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1280" role="img" aria-labelledby="title desc">
+  <title id="title">DP World loan underwriting and syndication expectations</title>
+  <desc id="desc">DP World borrowed through a 9 billion dollar financing fully underwritten by Citi and Deutsche Bank. Relationship banks joined senior syndication. Bankers expected weaker general syndication and raised possible hold exposure and funding cost issues. Reported arrangements, forecasts, and project interpretation are shown separately.</desc>
+  <defs>
+    <marker id="solidArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2F7183"/></marker>
+    <marker id="dashArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#D38B1C"/></marker>
+  </defs>
+  <rect width="760" height="1280" rx="24" fill="#F5F8FA"/>
+  <text x="48" y="58" fill="#16384A" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.2">CASE 02 · DP WORLD</text>
+  <text x="48" y="101" fill="#102A43" font-family="Arial, sans-serif" font-size="30" font-weight="700">A loan can be underwritten</text>
+  <text x="48" y="137" fill="#102A43" font-family="Arial, sans-serif" font-size="30" font-weight="700">while sell-down remains uncertain</text>
+  <text x="48" y="170" fill="#526777" font-family="Arial, sans-serif" font-size="17">Maritime Professional · 24 March 2020</text>
+
+  <rect x="202" y="210" width="356" height="104" rx="18" fill="#16384A"/>
+  <text x="380" y="252" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="23" font-weight="700">借款人：DP World</text>
+  <text x="380" y="285" text-anchor="middle" fill="#D9E8EF" font-family="Arial, sans-serif" font-size="19">90 亿美元贷款融资</text>
+  <path d="M380 315 L380 360" stroke="#2F7183" stroke-width="3" marker-end="url(#solidArrow)"/>
+
+  <rect x="88" y="377" width="584" height="132" rx="18" fill="#E5F1F3" stroke="#5E9AA6" stroke-width="2"/>
+  <text x="380" y="416" text-anchor="middle" fill="#1E6676" font-family="Arial, sans-serif" font-size="16" font-weight="700">报道中的已发生安排</text>
+  <text x="380" y="453" text-anchor="middle" fill="#16384A" font-family="Arial, sans-serif" font-size="21" font-weight="700">Citi + Deutsche Bank</text>
+  <text x="380" y="483" text-anchor="middle" fill="#2F4655" font-family="Arial, sans-serif" font-size="17">全额包销；之后向关系银行进行高级银团</text>
+  <path d="M380 510 L380 555" stroke="#2F7183" stroke-width="3" marker-end="url(#solidArrow)"/>
+
+  <rect x="48" y="571" width="664" height="155" rx="18" fill="#FFFFFF" stroke="#B8CCD7" stroke-width="2"/>
+  <text x="380" y="608" text-anchor="middle" fill="#1E6676" font-family="Arial, sans-serif" font-size="16" font-weight="700">已完成的高级银团 · 条款基本未变</text>
+  <text x="380" y="648" text-anchor="middle" fill="#16384A" font-family="Arial, sans-serif" font-size="18" font-weight="700">关系银行</text>
+  <text x="380" y="681" text-anchor="middle" fill="#2F4655" font-family="Arial, sans-serif" font-size="16">ADCB · MUFG · Emirates NBD · FAB · HSBC</text>
+  <path d="M380 728 L380 774" stroke="#D38B1C" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#dashArrow)"/>
+  <text x="402" y="757" fill="#946411" font-family="Arial, sans-serif" font-size="15">后续一般银团：报道时仍是预期</text>
+
+  <rect x="48" y="791" width="664" height="185" rx="18" fill="#FFF4DE" stroke="#D99824" stroke-width="2" stroke-dasharray="9 7"/>
+  <text x="78" y="831" fill="#946411" font-family="Arial, sans-serif" font-size="16" font-weight="700">受访银行人士的预测</text>
+  <text x="78" y="870" fill="#4B3710" font-family="Arial, sans-serif" font-size="19" font-weight="700">一般银团需求可能不如最初设想</text>
+  <text x="78" y="903" fill="#4B3710" font-family="Arial, sans-serif" font-size="17">部分参与银行可能无法按原计划大幅缩减持有份额。</text>
+  <text x="78" y="937" fill="#4B3710" font-family="Arial, sans-serif" font-size="17">资金成本每日变化，提款时可能更高。</text>
+
+  <path d="M380 978 L380 1022" stroke="#53758A" stroke-width="3" marker-end="url(#solidArrow)"/>
+  <rect x="48" y="1038" width="664" height="158" rx="18" fill="#EAF2F5" stroke="#7F9CAC" stroke-width="2"/>
+  <text x="78" y="1078" fill="#325D70" font-family="Arial, sans-serif" font-size="16" font-weight="700">项目金融解释</text>
+  <text x="78" y="1118" fill="#16384A" font-family="Arial, sans-serif" font-size="18">若卖出份额低于计划，参与银行可能更久地保留</text>
+  <text x="78" y="1148" fill="#16384A" font-family="Arial, sans-serif" font-size="18">较大敞口；资金成本变化也可能影响定价。</text>
+  <text x="78" y="1180" fill="#526777" font-family="Arial, sans-serif" font-size="15">解释的是银行侧风险渠道，不是已发生损失或借款人违约。</text>
+
+  <text x="48" y="1235" fill="#526777" font-family="Arial, sans-serif" font-size="16">实线 = 报道融资安排   虚线 = 市场人士预测</text>
+</svg>
