@@ -4,6 +4,8 @@
 
 为此，我们先用 [FinAtlas](https://github.com/PeterQLz/FinAtlas) 的标注训练语言模型，让它从报道中识别风险承担方和融资进展，再将这些信息用于评级预测。
 
+![图 1　FinAtlas-SFT 用于微调金融文本标注模型，FinAtlas-Bench 用于独立测评。我们按月汇总新闻中的风险对象和融资进展，结合财务和市场指标，预测企业未来 90 天的评级下调概率。](assets/credit/framework.png)
+
 [下载信用研究工作簿](data/FinAtlas-Credit.xlsx) · [训练样例](examples/sft-preview.jsonl) · [数据转换脚本](scripts/build_credit.py) · [样本统计与复现方法](docs/credit-study.md)
 
 ## 1. 研究背景与动机
@@ -15,8 +17,6 @@
 “公司正在洽谈融资”和“公司已经获得资金”都可能出现在语气中性的报道里。对一家即将偿还大额债务的企业来说，两句话的分量却很不同。前一句只说明谈判正在进行，后一句才确认资金已经到位。
 
 因此，我们在阅读报道时尤其关注两点。**融资压力落在谁身上？截至预测日，哪些融资安排已经落实？**
-
-![图 1　用 FinAtlas 训练文本模型，将新闻信息与企业财务及市场数据合并，依据历史评级变动检验预测](assets/credit/framework.png)
 
 ## 2. FinAtlas 训练语料与任务选择
 
