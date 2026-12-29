@@ -1,4 +1,17 @@
-# 数据文件说明
+# FinAtlas-Credit 数据索引
+
+[主工作簿](FinAtlas-Credit.xlsx) · [筛选统计](../examples/counts.json) · [两条 JSONL 样例](../examples/sft-preview.jsonl) · [复现方法](../docs/credit-study.md)
+
+| 资料 | 范围 | 用法 |
+|---|---|---|
+| FinAtlas-Credit.xlsx | 345 条候选中的 12 条选例，另附 DP World 四维映射 | 先读训练样例，再按编号查标注映射和下游特征 |
+| FinAtlas-Credit-casebook.xlsx | Remington 和 DP World 两篇 Bench 文本 | 回查原标注和原有七道阅读练习 |
+| samples.jsonl | 七道项目阅读练习 | 独立审阅，和 SFT 训练分开 |
+
+12 条示例是 345 条中的子集。四维映射和七道练习存在案例重合，均单独展示。FinAtlas 衍生标注按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 署名共享。详见[上游项目](https://github.com/PeterQLz/FinAtlas)。
+
+## 历史 Bench 阅读案例文件
+
 
 - `samples.jsonl`：7 条任务样本，Remington 4 条、DP World 3 条；不含新闻全文，保留授权数据定位、任务答案、答案来源和复核状态。
 - `provenance.csv`：每条样本到输入文件、文本哈希、本地行号、报道 URL、FinAtlas 标注位置和答案来源的映射。
