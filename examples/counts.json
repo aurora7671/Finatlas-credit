@@ -1,0 +1,25 @@
+{
+  "Risk": {
+    "total": 2500,
+    "eligible": 213,
+    "hits": 53,
+    "Report": 18,
+    "kept": 53,
+    "News": 35,
+    "credit_or_liquidity": 22,
+    "sha256": "66a433549349746fba1a20bc112d0e04577feedd02d6b5d6e2174c40ca6c158f"
+  },
+  "Wording": {
+    "total": 2500,
+    "eligible": 1500,
+    "hits": 315,
+    "Report": 214,
+    "kept": 292,
+    "bench_overlap": 23,
+    "News": 78,
+    "sha256": "9a48dbc997ebcb040ba9bc2ff36e4e990f3b5da1ed89d5469de879a0845d554e"
+  },
+  "unique_texts": 345,
+  "tasks": 345,
+  "bench_sha256": "6e7781a8098c9e1a6e670cb9f917753d391ada73131e2369a678b8f19f998928"
+}
