@@ -1,4 +1,16 @@
-# 数据字段字典
+# 信用预测字段字典
+
+| 层级 | 字段 | 定义 |
+|---|---|---|
+| SFT 风险 | risk_level、risk_categories、risk_source、affected_object | 文本风险等级、类别、来源和对象 |
+| SFT 措辞 | rhetoric_type、anchor_words | 陈述类型与证据词组 |
+| 交易 | stage、issuer_id、event_id | 用原文及交易信息核对的项目字段 |
+| 发行人月 | pending_count、closed_count、bank_pressure_count | 过去 30 天去重后的待确认、已交割及银行分销承压事件数 |
+| 结果 | downgrade_90d | 未来 90 天内长期发行人评级下调记 1，完整观察未降记 0，观察不全且未降留空 |
+
+以下字段属于七道 Bench 练习。
+
+
 
 ## 项目样本字段
 
